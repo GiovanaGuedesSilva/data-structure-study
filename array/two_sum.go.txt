@@ -1,0 +1,74 @@
+package array
+
+// TWO SUM
+// Retornar os índices dos dois números de forma que eles somem target. Cada entrada terá exatamente uma solução, e não é possível usar
+// o mesmo elemento duas vezes.
+
+// Solução: Usar um HashMap para armazenar todos os números do slice nums e seus índices. Percorrer o slice nums e, para cada número,
+// calcular o complemento em relação ao target e verificar se o complemento está presente no map. Se estiver, retornar os índices do
+// número atual e do complemento. Se não estiver, adicionar o número atual e seu índice ao map.
+func TwoSumWithHaspMap(nums []int, target int) []int {
+	numMap := make(map[int]int) // HaspMap para armazenar todos os números do slice nums e seus índices
+
+	for i, num := range nums { // For para percorrer o slice nums
+		complemento := target - num // Calcula o complemento do número atual em relação ao target para encontrar o segundo número
+
+		if index, ok := numMap[complemento]; ok { // Verifica se o complemento está presente no map e retorna o índice do complemento
+			return []int{index, i}
+		}
+
+		numMap[num] = i // Adiciona o número atual e seu índice ao map
+	}
+
+	return nil
+}
+
+// Solução: Usar dois ponteiros para percorrer o slice nums. Inicializar um ponteiro left no início do slice e um ponteiro right no
+// final do slice. Enquanto left < right, calcular a soma dos elementos nos índices left e right. Se a soma for igual a target,
+// retornar os índices left e right. Se a soma for menor que target, incrementar o ponteiro left. Se a soma for maior que target,
+// decrementar o ponteiro right. Se não houver uma solução, retornar nil.
+func TwoSumWithTwoPointers(nums []int, target int) []int {
+	left := 0              // Ponteiro para o início do slice
+	right := len(nums) - 1 // Ponteiro para o final do slice
+
+	for left < right { // Enquanto os ponteiros não se cruzarem
+		soma := nums[left] + nums[right] // Calcula a soma dos elementos nos índices left e right
+
+		if soma == target { // Se a soma for igual ao target, encontramos a solução
+			return []int{left, right}
+		} else if soma < target { // Se a soma for menor que target, precisamos aumentar a soma
+			left++ // Incrementa o ponteiro left para tentar um número maior
+		} else { // Se a soma for maior que target, precisamos diminuir a soma
+			right-- // Decrementa o ponteiro right para tentar um número menor
+		}
+	}
+
+	return nil // Se não encontrar solução, retorna nil
+}
+
+// Exercício 2: Two Sum II - Input Array Is Sorted
+// Dado um array ordenado de inteiros nums e um inteiro target, retorne os índices dos dois números de forma que eles somem target.
+// Os índices retornados devem ser baseados em 1 (não 0).
+
+// Solução: Usar dois ponteiros para percorrer o slice nums. Inicializar um ponteiro left no início do slice e um ponteiro right no
+// final do slice. Enquanto left < right, calcular a soma dos elementos nos índices left e right. Se a soma for igual a target,
+// retornar os índices left e right. Se a soma for menor que target, incrementar o ponteiro left. Se a soma for maior que target,
+// decrementar o ponteiro right. Se não houver uma solução, retornar nil.
+func TwoSumSorted(nums []int, target int) []int {
+	left := 0              // Ponteiro para o início do slice
+	right := len(nums) - 1 // Ponteiro para o final do slice
+
+	for left < right { // Enquanto os ponteiros não se cruzarem
+		soma := nums[left] + nums[right] // Calcula a soma dos elementos nos índices left e right
+
+		if soma == target { // Se a soma for igual ao target, encontramos a solução
+			return []int{left + 1, right + 1} // Retorna índices baseados em 1
+		} else if soma < target { // Se a soma for menor que target, precisamos aumentar a soma
+			left++ // Incrementa o ponteiro left para tentar um número maior
+		} else { // Se a soma for maior que target, precisamos diminuir a soma
+			right-- // Decrementa o ponteiro right para tentar um número menor
+		}
+	}
+
+	return nil // Se não encontrar solução, retorna nil
+}
